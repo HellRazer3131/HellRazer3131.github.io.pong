@@ -49,7 +49,7 @@ function createBall() {
 
 // Main Game Loop
 function gameLoop() {
-  // 1. Update game state (we'll add this later)
+  // 1. Update game state
   update();
 
   // 2. Draw the game
@@ -60,7 +60,12 @@ function gameLoop() {
 }
 
 function update() {
-  // This function will move the ball and paddles
+  moveBall();
+}
+
+function moveBall() {
+  ball.x += ball.dx;
+  ball.y += ball.dy;
 }
 
 function draw() {
