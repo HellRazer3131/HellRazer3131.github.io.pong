@@ -64,6 +64,11 @@ function update() {
 }
 
 function moveBall() {
+  // Check for top/bottom wall collision
+  if (ball.y + ball.dy < 0 || ball.y + ball.dy > canvas.height - ball.height) {
+    ball.dy = -ball.dy; // Reverse the y-direction
+  }
+
   ball.x += ball.dx;
   ball.y += ball.dy;
 }
