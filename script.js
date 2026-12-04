@@ -61,6 +61,7 @@ function gameLoop() {
 
 function update() {
   moveBall();
+  movePlayerPaddle();
 }
 
 function moveBall() {
@@ -71,6 +72,23 @@ function moveBall() {
 
   ball.x += ball.dx;
   ball.y += ball.dy;
+}
+
+function movePlayerPaddle() {
+  if (keys['ArrowUp']) {
+    playerPaddle.y -= 5;
+  }
+  if (keys['ArrowDown']) {
+    playerPaddle.y += 5;
+  }
+
+  // Prevent paddle from going off-screen
+  if (playerPaddle.y < 0) {
+    playerPaddle.y = 0;
+  }
+  if (playerPaddle.y + playerPaddle.height > canvas.height) {
+    playerPaddle.y = canvas.height - playerPaddle.height;
+  }
 }
 
 function draw() {
@@ -88,6 +106,17 @@ function draw() {
   // 4. Draw the ball
   ctx.fillRect(ball.x, ball.y, ball.width, ball.height);
 }
+
+// Keyboard input
+const keys = {};
+
+document.addEventListener('keydown', (event) => {
+  keys[event.key] = true; // Mark the key as pressed
+});
+
+document.addEventListener('keyup', (event) => {
+  keys[event.key] = false; // Mark the key as released
+});
 
 // Start the game
 requestAnimationFrame(gameLoop);
