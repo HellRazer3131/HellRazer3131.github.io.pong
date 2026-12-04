@@ -5,6 +5,48 @@ const ctx = canvas.getContext('2d');
 canvas.width = 800;
 canvas.height = 600;
 
+// Game constants
+const paddleWidth = 15;
+const paddleHeight = 100;
+const ballSize = 15;
+
+// Game state variables
+let playerPaddle = createPlayerPaddle();
+let aiPaddle = createAiPaddle();
+let ball = createBall();
+
+// Game Objects (Factories)
+function createPlayerPaddle() {
+  return {
+    x: 10,
+    y: canvas.height / 2 - paddleHeight / 2,
+    width: paddleWidth,
+    height: paddleHeight,
+    dy: 0 // Direction of y-movement
+  };
+}
+
+function createAiPaddle() {
+  return {
+    x: canvas.width - paddleWidth - 10,
+    y: canvas.height / 2 - paddleHeight / 2,
+    width: paddleWidth,
+    height: paddleHeight,
+    dy: 0
+  };
+}
+
+function createBall() {
+  return {
+    x: canvas.width / 2 - ballSize / 2,
+    y: canvas.height / 2 - ballSize / 2,
+    width: ballSize,
+    height: ballSize,
+    dx: 5, // Direction of x-movement
+    dy: 5 // Direction of y-movement
+  };
+}
+
 // Main Game Loop
 function gameLoop() {
   // 1. Update game state (we'll add this later)
@@ -22,7 +64,19 @@ function update() {
 }
 
 function draw() {
-  // This function will clear the screen and draw everything
+  // 1. Clear the entire canvas
+  ctx.fillStyle = 'black';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // 2. Draw the player paddle
+  ctx.fillStyle = 'white';
+  ctx.fillRect(playerPaddle.x, playerPaddle.y, playerPaddle.width, playerPaddle.height);
+
+  // 3. Draw the AI paddle
+  ctx.fillRect(aiPaddle.x, aiPaddle.y, aiPaddle.width, aiPaddle.height);
+
+  // 4. Draw the ball
+  ctx.fillRect(ball.x, ball.y, ball.width, ball.height);
 }
 
 // Start the game
